@@ -92,7 +92,7 @@ export default function Home() {
         <div className="relative mx-auto grid min-h-[calc(100vh-82px)] max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="mb-5 inline-flex rounded-full border border-[#b9ab98] px-4 py-2 text-sm font-semibold text-[#6f4b2f]">
-              Software consultant untuk bisnis yang butuh sistem jelas
+              Software consultant
             </p>
             <h1 className="max-w-3xl text-5xl font-black leading-[1.03] text-[#1f4d45] sm:text-6xl lg:text-7xl">
               Build software yang rapih, scalable, dan enak dipakai.
