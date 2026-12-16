@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  articles     Article[]
+}
+
+model CompanyProfile {
+  id             Int      @id @default(1)
+  name           String
+  headlineIdn    String?
+  headlineEn     String?
+  subheadlineIdn String?
+  subheadlineEn  String?
+  email          String?
+  whatsapp       String?
+  instagramUrl   String?
+  linkedinUrl    String?
+  githubUrl      String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Service {
+  id             Int     @id @default(autoincrement())
+  titleIdn       String
+  titleEn        String
+  descriptionIdn String  @db.Text
+  descriptionEn  String  @db.Text
+  sortOrder      Int     @default(0)
+  isPublished    Boolean @default(false)
+}
+
+model Project {
+  id           Int                 @id @default(autoincrement())
+  slug         String              @unique
+  titleIdn     String
+  titleEn      String
+  summaryIdn   String              @db.Text
+  summaryEn    String              @db.Text
+  clientName   String?
+  problemIdn   String              @db.Text
+  problemEn    String              @db.Text
+  solutionIdn  String              @db.Text
+  solutionEn   String              @db.Text
+  resultIdn    String?             @db.Text
+  resultEn     String?             @db.Text
+  thumbnailUrl String?
+  demoUrl      String?
+  isFeatured   Boolean             @default(false)
+  isPublished  Boolean             @default(false)
+  sortOrder    Int                 @default(0)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  images       ProjectImage[]
+  technologies ProjectTechnology[]
+}
+
+model ProjectImage {
+  id         Int     @id @default(autoincrement())
+  projectId  Int
+  imageUrl   String
+  captionIdn String? @db.Text
+  captionEn  String? @db.Text
+  sortOrder  Int     @default(0)
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model Technology {
+  id        Int                 @id @default(autoincrement())
+  name      String              @unique
+  sortOrder Int                 @default(0)
+  projects  ProjectTechnology[]
+}
+
+model ProjectTechnology {
+  projectId    Int
+  technologyId Int
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+}
+
+model TeamMember {
+  id          Int     @id @default(autoincrement())
+  name        String
+  roleIdn     String
+  roleEn      String
+  bioIdn      String  @db.Text
+  bioEn       String  @db.Text
+  photoUrl    String?
+  linkedinUrl String?
+  githubUrl   String?
+  sortOrder   Int     @default(0)
+}
+
+model Testimonial {
+  id          Int     @id @default(autoincrement())
+  clientName  String
+  clientRole  String?
+  quoteIdn    String  @db.Text
+  quoteEn     String? @db.Text
+  isPublished Boolean @default(false)
+  sortOrder   Int     @default(0)
+}
+
+model Faq {
+  id          Int     @id @default(autoincrement())
+  questionIdn String
+  questionEn  String
+  answerIdn   String  @db.Text
+  answerEn    String  @db.Text
+  sortOrder   Int     @default(0)
+  isPublished Boolean @default(false)
+}
+
+model Article {
+  id          Int       @id @default(autoincrement())
+  slugIdn     String    @unique
+  slugEn      String?   @unique
+  titleIdn    String
+  titleEn     String?
+  excerptIdn  String    @db.Text
+  excerptEn   String?   @db.Text
+  contentIdn  String    @db.MediumText
+  contentEn   String?   @db.MediumText
+  coverUrl    String?
+  authorId    Int
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  author      User      @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([authorId])
+}
