@@ -34,7 +34,7 @@ Persyaratan: Node.js 26, npm, dan Docker Compose.
    npm run dev
    ```
 
-Aplikasi berjalan pada `http://localhost:3011`; MariaDB hanya dipublikasikan di `127.0.0.1:3311`.
+Aplikasi berjalan pada `http://kodelunak.test` melalui Apache reverse proxy ke port 3011; MariaDB hanya dipublikasikan di `127.0.0.1:3311`. Untuk menyiapkan domain di mesin lokal, tambahkan `127.0.0.1 kodelunak.test` ke `/etc/hosts`, salin `config/apache/kodelunak.test.conf` ke `/etc/apache2/sites-available/`, aktifkan dengan `a2ensite kodelunak.test`, lalu jalankan `apachectl configtest` dan reload Apache. Akses melalui domain ini memerlukan konfigurasi Apache dan hak administrator.
 
 Seed membuat profil bernama `KodeLunak` dan akun admin yang belum ada. Seed dapat dijalankan ulang: data profil dan kredensial admin yang sudah tersimpan tidak ditimpa. Password admin disimpan dalam bentuk hash bcrypt.
 

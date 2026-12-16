@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  title: "Panel Admin | KodeLunak",
   icons: {
     icon: "/brand/icon.png",
   },

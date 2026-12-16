@@ -115,6 +115,8 @@ Minimalis, bersih, mudah dipakai. Warna diambil dari gradasi logo (biru ke hijau
 | Next.js (`next dev -p 3011`) | 3011 |
 | MariaDB | 3311 → 3306 |
 
+Domain lokal `kodelunak.test` diarahkan ke `127.0.0.1` dan dilayani Apache reverse proxy ke port 3011.
+
 `docker-compose.yml`:
 
 ```yaml
@@ -140,8 +142,8 @@ volumes:
 DB_ROOT_PASSWORD=
 DATABASE_URL=mysql://root:PASSWORD@localhost:3311/kodelunak
 AUTH_SECRET=
-AUTH_URL=http://localhost:3011
-SITE_URL=http://localhost:3011
+AUTH_URL=http://kodelunak.test
+SITE_URL=http://kodelunak.test
 ADMIN1_NAME=
 ADMIN1_EMAIL=
 ADMIN1_PASSWORD=
