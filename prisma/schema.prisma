@@ -16,6 +16,16 @@ model User {
   articles     Article[]
 }
 
+model LoginAttempt {
+  id              String    @id @db.Char(64)
+  failedAttempts  Int       @default(0)
+  windowStartedAt DateTime  @default(now())
+  blockedUntil    DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@index([updatedAt])
+}
+
 model CompanyProfile {
   id             Int      @id @default(1)
   name           String

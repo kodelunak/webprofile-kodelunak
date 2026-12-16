@@ -38,6 +38,8 @@ Aplikasi berjalan pada `http://localhost:3011`; MariaDB hanya dipublikasikan di 
 
 Seed membuat profil bernama `KodeLunak` dan akun admin yang belum ada. Seed dapat dijalankan ulang: data profil dan kredensial admin yang sudah tersimpan tidak ditimpa. Password admin disimpan dalam bentuk hash bcrypt.
 
+Login admin tersedia di `/admin/login`. Buat `AUTH_SECRET` dengan `openssl rand -base64 33` lalu simpan hasilnya hanya di `.env`. Lima kegagalan login untuk kombinasi email dan IP yang sama dalam 15 menit memblokir kombinasi tersebut selama 15 menit. Header IP dari reverse proxy harus diatur oleh proxy tepercaya.
+
 File logo sumber harus tersedia sebagai `brand/logo.png` dan `brand/icon.png`. Salin ke `public/brand/` tanpa mengubahnya.
 
 ## Pemeriksaan
@@ -46,4 +48,7 @@ File logo sumber harus tersedia sebagai `brand/logo.png` dan `brand/icon.png`. S
 npm run lint
 npm run typecheck
 npm run build
+npm run test:auth
 ```
+
+`npm run test:auth` menguji rate limit terhadap database yang sedang berjalan.
