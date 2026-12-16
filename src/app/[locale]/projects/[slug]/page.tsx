@@ -13,10 +13,11 @@ export default async function ProjectDetailPage({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const [{ slug }, locale, t] = await Promise.all([
+  const [{ slug }, locale, t, common] = await Promise.all([
     params,
     getLocale(),
     getTranslations("Projects"),
+    getTranslations("Common"),
   ]);
   const english = locale === "en";
   await connection();
@@ -43,7 +44,7 @@ export default async function ProjectDetailPage({
   return (
     <article className="mx-auto max-w-shell px-5 py-12 lg:px-8">
       <Link className="font-medium" href="/projects">
-        ← {t("backToProjects")}
+        ← {common("backToProjects")}
       </Link>
       <header className="mt-8 max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -69,6 +70,7 @@ export default async function ProjectDetailPage({
           alt={title}
           className="mt-10 max-h-[34rem] w-full rounded-2xl object-cover"
           height={900}
+          loading="eager"
           src={project.thumbnailUrl}
           unoptimized
           width={1440}

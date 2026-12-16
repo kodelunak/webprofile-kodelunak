@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { getCompanyProfile, safeHttpUrl, whatsappHref } from "@/lib/public-data";
 import { prisma } from "@/lib/prisma";
@@ -14,7 +15,15 @@ const workflow = [
   "handover",
 ] as const;
 
-export default async function PublicHomePage() {
+export default function PublicHomePage() {
+  return (
+    <Suspense fallback={null}>
+      <PublicHomeContent />
+    </Suspense>
+  );
+}
+
+async function PublicHomeContent() {
   const locale = await getLocale();
   const english = locale === "en";
   const t = await getTranslations("Home");

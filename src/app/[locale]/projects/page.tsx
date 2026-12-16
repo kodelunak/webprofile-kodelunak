@@ -1,9 +1,18 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { ProjectCard } from "@/components/public/project-card";
 import { prisma } from "@/lib/prisma";
 
-export default async function ProjectsPage() {
+export default function ProjectsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ProjectsContent />
+    </Suspense>
+  );
+}
+
+async function ProjectsContent() {
   const locale = await getLocale();
   const english = locale === "en";
   const t = await getTranslations("Projects");
