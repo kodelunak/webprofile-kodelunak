@@ -168,7 +168,7 @@ messages/   prisma/   public/brand/
 - [ ] **Fase 2:** login admin dan proteksi.
 - [ ] **Fase 3:** CRUD Technologies, Projects, upload.
 - [ ] **Fase 4:** CRUD Services, Team, Testimonials, FAQ, Company Profile.
-- [ ] **Fase 5:** halaman publik, dua bahasa, tema.
+- [x] **Fase 5:** halaman publik, dua bahasa, tema.
 - [ ] **Fase 6:** CRUD dan halaman Articles, seluruh SEO.
 - [ ] **Fase 7:** aksesibilitas, lalu deployment VPS (hanya jika diminta).
 

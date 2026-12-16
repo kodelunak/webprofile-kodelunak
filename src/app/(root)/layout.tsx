@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import type { ReactNode } from "react";
+import "../globals.css";
 
 export const metadata: Metadata = {
   icons: {
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id">
       <body>{children}</body>

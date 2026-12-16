@@ -1,5 +1,4 @@
 import type { NextAuthConfig } from "next-auth";
-import { NextResponse } from "next/server";
 
 const authConfig = {
   providers: [],
@@ -20,14 +19,9 @@ const authConfig = {
     webauthnChallenge: { name: "kodelunak.authjs.challenge" },
   },
   callbacks: {
-    authorized({ auth, request }) {
-      const isLoginPage = request.nextUrl.pathname === "/admin/login";
-
-      if (isLoginPage && auth?.user) {
-        return NextResponse.redirect(new URL("/admin", request.url));
-      }
-
-      return isLoginPage || Boolean(auth?.user);
+    // The Proxy enforces access after the session is attached to the request.
+    authorized() {
+      return true;
     },
   },
 } satisfies NextAuthConfig;

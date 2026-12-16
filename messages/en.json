@@ -1,0 +1,63 @@
+{
+  "Common": {
+    "skipToContent": "Skip to content",
+    "consult": "Let's talk",
+    "consultWhatsapp": "Talk to us on WhatsApp",
+    "viewPortfolio": "View portfolio",
+    "learnMore": "Learn more",
+    "backToProjects": "Back to portfolio",
+    "toggleTheme": "Toggle light or dark theme",
+    "switchLanguage": "Switch language"
+  },
+  "Navigation": {
+    "mainNav": "Main navigation",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "articles": "Articles",
+    "contact": "Contact",
+    "home": "Home"
+  },
+  "Home": {
+    "eyebrow": "Your digital partner",
+    "heroTitle": "Digital solutions built around your needs.",
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "Services",
+    "portfolioEyebrow": "Selected work",
+    "portfolioTitle": "Featured projects",
+    "allProjects": "View all projects",
+    "processEyebrow": "From idea to launch",
+    "processTitle": "How we work",
+    "teamEyebrow": "The people behind the work",
+    "teamTitle": "Our team",
+    "testimonialsEyebrow": "Client stories",
+    "testimonialsTitle": "What clients say",
+    "faqEyebrow": "Need to know",
+    "faqTitle": "Frequently asked questions",
+    "contactEyebrow": "Let's start a conversation",
+    "contactTitle": "Get in touch",
+    "processSteps": {
+      "discussion": "Discussion",
+      "proposal": "Proposal",
+      "design": "Design",
+      "development": "Development",
+      "handover": "Handover"
+    }
+  },
+  "Projects": {
+    "eyebrow": "Portfolio",
+    "title": "Projects",
+    "empty": "There are no published projects yet.",
+    "client": "Client",
+    "problem": "Challenge",
+    "solution": "Solution",
+    "result": "Result",
+    "technologies": "Technologies",
+    "gallery": "Gallery",
+    "visitDemo": "Visit demo"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for is unavailable or has moved.",
+    "home": "Return to home"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "Common": {
+    "skipToContent": "Lewati ke konten",
+    "consult": "Konsultasi",
+    "consultWhatsapp": "Konsultasi via WhatsApp",
+    "viewPortfolio": "Lihat portofolio",
+    "learnMore": "Selengkapnya",
+    "backToProjects": "Kembali ke portofolio",
+    "toggleTheme": "Ganti tema terang atau gelap",
+    "switchLanguage": "Ganti bahasa"
+  },
+  "Navigation": {
+    "mainNav": "Navigasi utama",
+    "services": "Layanan",
+    "portfolio": "Portofolio",
+    "articles": "Artikel",
+    "contact": "Kontak",
+    "home": "Beranda"
+  },
+  "Home": {
+    "eyebrow": "Mitra digital Anda",
+    "heroTitle": "Solusi digital yang berangkat dari kebutuhan Anda.",
+    "servicesEyebrow": "Yang kami kerjakan",
+    "servicesTitle": "Layanan",
+    "portfolioEyebrow": "Pilihan karya",
+    "portfolioTitle": "Proyek unggulan",
+    "allProjects": "Lihat semua proyek",
+    "processEyebrow": "Dari ide sampai rilis",
+    "processTitle": "Proses kerja",
+    "teamEyebrow": "Di balik pekerjaan",
+    "teamTitle": "Tim kami",
+    "testimonialsEyebrow": "Cerita klien",
+    "testimonialsTitle": "Kata mereka",
+    "faqEyebrow": "Hal yang sering ditanyakan",
+    "faqTitle": "Pertanyaan umum",
+    "contactEyebrow": "Mari mulai percakapan",
+    "contactTitle": "Hubungi kami",
+    "processSteps": {
+      "discussion": "Diskusi",
+      "proposal": "Penawaran",
+      "design": "Desain",
+      "development": "Pengerjaan",
+      "handover": "Serah terima"
+    }
+  },
+  "Projects": {
+    "eyebrow": "Portofolio",
+    "title": "Proyek",
+    "empty": "Belum ada proyek yang dipublikasikan.",
+    "client": "Klien",
+    "problem": "Tantangan",
+    "solution": "Solusi",
+    "result": "Hasil",
+    "technologies": "Teknologi",
+    "gallery": "Galeri",
+    "visitDemo": "Kunjungi demo"
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak tersedia atau sudah dipindahkan.",
+    "home": "Kembali ke beranda"
+  }
+}
