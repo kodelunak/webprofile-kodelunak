@@ -48,6 +48,9 @@ export async function PublicHeader({
             <Link className="no-underline hover:text-accent" href="/projects">
               {t("portfolio")}
             </Link>
+            <Link className="no-underline hover:text-accent" href="/articles">
+              {t("articles")}
+            </Link>
             <Link className="no-underline hover:text-accent" href="/#contact">
               {t("contact")}
             </Link>

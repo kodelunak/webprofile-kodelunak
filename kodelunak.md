@@ -169,7 +169,7 @@ messages/   prisma/   public/brand/
 - [ ] **Fase 3:** CRUD Technologies, Projects, upload.
 - [ ] **Fase 4:** CRUD Services, Team, Testimonials, FAQ, Company Profile.
 - [x] **Fase 5:** halaman publik, dua bahasa, tema.
-- [ ] **Fase 6:** CRUD dan halaman Articles, seluruh SEO.
+- [x] **Fase 6:** CRUD dan halaman Articles, seluruh SEO.
 - [ ] **Fase 7:** aksesibilitas, lalu deployment VPS (hanya jika diminta).
 
 Tiap fase ditutup dengan `lint`, `typecheck`, dan `build`.

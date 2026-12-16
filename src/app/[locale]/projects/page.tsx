@@ -1,8 +1,44 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ProjectCard } from "@/components/public/project-card";
 import { prisma } from "@/lib/prisma";
+import { localizedPath } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/projects">): Promise<Metadata> {
+  const [{ locale }, t] = await Promise.all([
+    params,
+    getTranslations("Projects"),
+  ]);
+  const appLocale = locale === "en" ? "en" : "id";
+  const path = localizedPath(appLocale, "/projects");
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+      languages: {
+        id: localizedPath("id", "/projects"),
+        en: localizedPath("en", "/projects"),
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: "KodeLunak",
+      locale: appLocale === "id" ? "id_ID" : "en_US",
+      type: "website",
+      images: ["/brand/icon.png"],
+    },
+  };
+}
 
 export default function ProjectsPage() {
   return (

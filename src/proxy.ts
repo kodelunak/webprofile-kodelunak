@@ -3,6 +3,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import NextAuth, { type NextAuthRequest } from "next-auth";
 import authConfig from "./auth.config";
 import { routing, type AppLocale } from "./i18n/routing";
+import { hasEnglishArticleContent } from "./lib/article-content";
 import { prisma } from "./lib/prisma";
 import { publicNotFoundResponse } from "./lib/public-not-found-response";
 
@@ -42,6 +43,30 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
     if (!project) {
       return publicNotFoundResponse(locale);
+    }
+  }
+
+  const articlePath = pathname.match(/^\/(id|en)\/articles\/([^/]+)$/);
+  if (articlePath) {
+    const locale: AppLocale = articlePath[1] === "en" ? "en" : "id";
+    if (locale === "en") {
+      const article = await prisma.article.findFirst({
+        where: { slugEn: articlePath[2], isPublished: true },
+        select: { slugEn: true, titleEn: true, contentEn: true },
+      });
+
+      if (!article || !hasEnglishArticleContent(article)) {
+        return publicNotFoundResponse(locale);
+      }
+    } else {
+      const article = await prisma.article.findFirst({
+        where: { slugIdn: articlePath[2], isPublished: true },
+        select: { id: true },
+      });
+
+      if (!article) {
+        return publicNotFoundResponse(locale);
+      }
     }
   }
 

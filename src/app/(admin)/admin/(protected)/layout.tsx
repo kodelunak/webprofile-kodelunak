@@ -51,6 +51,12 @@ async function AuthenticatedAdmin({ children }: { children: ReactNode }) {
             </Link>
             <Link
               className="font-medium text-blue-800 hover:underline"
+              href="/admin/articles"
+            >
+              Artikel
+            </Link>
+            <Link
+              className="font-medium text-blue-800 hover:underline"
               href="/admin/technologies"
             >
               Teknologi

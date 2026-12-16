@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
@@ -5,8 +6,62 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { safeHttpUrl } from "@/lib/public-data";
 import { prisma } from "@/lib/prisma";
+import { localizedPath } from "@/lib/seo";
 
 export const instant = false;
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const appLocale = locale === "en" ? "en" : "id";
+  await connection();
+
+  const project = await prisma.project.findFirst({
+    where: { slug, isPublished: true },
+    select: {
+      titleIdn: true,
+      titleEn: true,
+      summaryIdn: true,
+      summaryEn: true,
+      thumbnailUrl: true,
+    },
+  });
+
+  if (!project) {
+    return {
+      title: appLocale === "en" ? "Project not found" : "Proyek tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = appLocale === "en" ? project.titleEn : project.titleIdn;
+  const description = (
+    appLocale === "en" ? project.summaryEn : project.summaryIdn
+  ).trim().slice(0, 160);
+  const path = localizedPath(appLocale, `/projects/${slug}`);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+      languages: {
+        id: localizedPath("id", `/projects/${slug}`),
+        en: localizedPath("en", `/projects/${slug}`),
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: "KodeLunak",
+      locale: appLocale === "id" ? "id_ID" : "en_US",
+      type: "website",
+      images: [project.thumbnailUrl || "/brand/icon.png"],
+    },
+  };
+}
 
 export default async function ProjectDetailPage({
   params,

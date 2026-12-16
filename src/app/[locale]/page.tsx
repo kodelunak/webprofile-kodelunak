@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
@@ -6,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { getCompanyProfile, safeHttpUrl, whatsappHref } from "@/lib/public-data";
 import { prisma } from "@/lib/prisma";
 import { ProjectCard } from "@/components/public/project-card";
+import { localizedPath } from "@/lib/seo";
 
 const workflow = [
   "discussion",
@@ -14,6 +16,40 @@ const workflow = [
   "development",
   "handover",
 ] as const;
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const [{ locale }, t] = await Promise.all([
+    params,
+    getTranslations("Home"),
+  ]);
+  const appLocale = locale === "en" ? "en" : "id";
+  const path = localizedPath(appLocale, "/");
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+      languages: {
+        id: localizedPath("id", "/"),
+        en: localizedPath("en", "/"),
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: "KodeLunak",
+      locale: appLocale === "id" ? "id_ID" : "en_US",
+      type: "website",
+      images: ["/brand/icon.png"],
+    },
+  };
+}
 
 export default function PublicHomePage() {
   return (

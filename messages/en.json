@@ -18,6 +18,8 @@
     "home": "Home"
   },
   "Home": {
+    "metaTitle": "Digital Solutions Built Around Your Needs",
+    "metaDescription": "KodeLunak helps businesses design and build software that fits their needs.",
     "eyebrow": "Your digital partner",
     "heroTitle": "Digital solutions built around your needs.",
     "servicesEyebrow": "What we do",
@@ -44,6 +46,8 @@
     }
   },
   "Projects": {
+    "metaTitle": "Project Portfolio",
+    "metaDescription": "Explore software projects designed and built by KodeLunak to solve client needs.",
     "eyebrow": "Portfolio",
     "title": "Projects",
     "empty": "There are no published projects yet.",
@@ -54,6 +58,21 @@
     "technologies": "Technologies",
     "gallery": "Gallery",
     "visitDemo": "Visit demo"
+  },
+  "Articles": {
+    "metaTitle": "Articles",
+    "metaDescription": "Guides and insights on software, digital products, and technology development.",
+    "eyebrow": "Insights",
+    "title": "Articles",
+    "empty": "There are no published articles yet.",
+    "author": "Written by",
+    "backToArticles": "Back to articles",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Article page navigation",
+    "consultationTitle": "Have a digital challenge?",
+    "consultationDescription": "Tell us what you need and let's discuss a suitable solution.",
+    "consultationLink": "Discuss your project"
   },
   "NotFound": {
     "title": "Page not found",

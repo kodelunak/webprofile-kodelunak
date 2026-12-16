@@ -18,6 +18,8 @@
     "home": "Beranda"
   },
   "Home": {
+    "metaTitle": "Solusi Digital yang Berangkat dari Kebutuhan Anda",
+    "metaDescription": "KodeLunak membantu bisnis merancang dan membangun software yang sesuai dengan kebutuhan.",
     "eyebrow": "Mitra digital Anda",
     "heroTitle": "Solusi digital yang berangkat dari kebutuhan Anda.",
     "servicesEyebrow": "Yang kami kerjakan",
@@ -44,6 +46,8 @@
     }
   },
   "Projects": {
+    "metaTitle": "Portofolio Proyek",
+    "metaDescription": "Lihat proyek software yang dirancang dan dibangun KodeLunak untuk menjawab kebutuhan klien.",
     "eyebrow": "Portofolio",
     "title": "Proyek",
     "empty": "Belum ada proyek yang dipublikasikan.",
@@ -54,6 +58,21 @@
     "technologies": "Teknologi",
     "gallery": "Galeri",
     "visitDemo": "Kunjungi demo"
+  },
+  "Articles": {
+    "metaTitle": "Artikel",
+    "metaDescription": "Panduan dan wawasan seputar software, produk digital, dan pengembangan teknologi.",
+    "eyebrow": "Wawasan",
+    "title": "Artikel",
+    "empty": "Belum ada artikel yang dipublikasikan.",
+    "author": "Ditulis oleh",
+    "backToArticles": "Kembali ke artikel",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "pagination": "Navigasi halaman artikel",
+    "consultationTitle": "Punya tantangan digital?",
+    "consultationDescription": "Ceritakan kebutuhan Anda dan mari bahas solusi yang tepat.",
+    "consultationLink": "Konsultasikan kebutuhan Anda"
   },
   "NotFound": {
     "title": "Halaman tidak ditemukan",
