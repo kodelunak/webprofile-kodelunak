@@ -6,7 +6,7 @@ Website profil KodeLunak. Aplikasi menggunakan Next.js, TypeScript, Prisma, dan 
 
 Persyaratan: Node.js 26, npm, dan Docker Compose.
 
-1. Salin `.env.example` menjadi `.env`, lalu isi `DB_ROOT_PASSWORD`, `DATABASE_URL`, serta `ADMIN1_NAME`, `ADMIN1_EMAIL`, dan `ADMIN1_PASSWORD`. `ADMIN2_*` boleh kosong seluruhnya atau harus diisi seluruhnya. Isi `AUTH_SECRET` sebelum menyiapkan autentikasi admin pada fase berikutnya.
+1. Salin `.env.example` menjadi `.env`, lalu isi `DB_ROOT_PASSWORD`, `DATABASE_URL`, serta `ADMIN1_NAME`, `ADMIN1_EMAIL`, dan `ADMIN1_PASSWORD`. `ADMIN2_*` boleh kosong seluruhnya atau harus diisi seluruhnya. Isi `AUTH_SECRET` sebelum menjalankan aplikasi.
 2. Pastikan password pada `DATABASE_URL` sama dengan `DB_ROOT_PASSWORD` dan di-URL-encode bila mengandung karakter khusus.
 3. Pasang dependency:
 
@@ -42,6 +42,10 @@ Login admin tersedia di `/admin/login`. Buat `AUTH_SECRET` dengan `openssl rand 
 
 File logo sumber harus tersedia sebagai `brand/logo.png` dan `brand/icon.png`. Salin ke `public/brand/` tanpa mengubahnya.
 
+## Admin proyek dan teknologi
+
+Panel `/admin/projects` mengelola proyek, studi kasus Indonesia/English, status publikasi, teknologi terkait, thumbnail, dan gambar galeri. Daftar teknologi dikelola di `/admin/technologies`. Gambar JPG, PNG, dan WebP dibatasi maksimal 2 MB dan disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Pastikan direktori tersebut persisten dan ikut dicadangkan saat deployment.
+
 ## Pemeriksaan
 
 ```sh
@@ -49,6 +53,7 @@ npm run lint
 npm run typecheck
 npm run build
 npm run test:auth
+npm run test:uploads
 ```
 
 `npm run test:auth` menguji rate limit terhadap database yang sedang berjalan.

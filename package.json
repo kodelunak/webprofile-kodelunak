@@ -10,6 +10,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:auth": "node --env-file=.env --experimental-strip-types --test src/lib/auth/login-rate-limit.test.ts",
+    "test:uploads": "node --experimental-strip-types --test src/lib/image-validation.test.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed"
