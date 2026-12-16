@@ -24,13 +24,25 @@ async function AuthenticatedAdmin({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold text-slate-900">Panel Admin</p>
           <p className="text-sm text-slate-600">{user.name}</p>
         </div>
-        <div className="flex items-center gap-4">
-          <nav aria-label="Navigasi admin" className="flex gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-4">
+          <nav aria-label="Navigasi admin" className="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+            <Link
+              className="font-medium text-blue-800 hover:underline"
+              href="/admin/company-profile"
+            >
+              Profil
+            </Link>
+            <Link
+              className="font-medium text-blue-800 hover:underline"
+              href="/admin/services"
+            >
+              Layanan
+            </Link>
             <Link
               className="font-medium text-blue-800 hover:underline"
               href="/admin/projects"
@@ -42,6 +54,24 @@ async function AuthenticatedAdmin({ children }: { children: ReactNode }) {
               href="/admin/technologies"
             >
               Teknologi
+            </Link>
+            <Link
+              className="font-medium text-blue-800 hover:underline"
+              href="/admin/team"
+            >
+              Tim
+            </Link>
+            <Link
+              className="font-medium text-blue-800 hover:underline"
+              href="/admin/testimonials"
+            >
+              Testimoni
+            </Link>
+            <Link
+              className="font-medium text-blue-800 hover:underline"
+              href="/admin/faqs"
+            >
+              FAQ
             </Link>
           </nav>
           <form action={signOutAction}>

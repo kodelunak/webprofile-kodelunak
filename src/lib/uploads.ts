@@ -28,7 +28,7 @@ export async function deleteUploadIfUnreferenced(value: string): Promise<void> {
     return;
   }
 
-  const [thumbnailReference, galleryReference] = await Promise.all([
+  const [thumbnailReference, galleryReference, teamPhotoReference] = await Promise.all([
     prisma.project.findFirst({
       where: { thumbnailUrl: value },
       select: { id: true },
@@ -37,9 +37,13 @@ export async function deleteUploadIfUnreferenced(value: string): Promise<void> {
       where: { imageUrl: value },
       select: { id: true },
     }),
+    prisma.teamMember.findFirst({
+      where: { photoUrl: value },
+      select: { id: true },
+    }),
   ]);
 
-  if (thumbnailReference || galleryReference) {
+  if (thumbnailReference || galleryReference || teamPhotoReference) {
     return;
   }
 

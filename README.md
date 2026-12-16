@@ -42,9 +42,9 @@ Login admin tersedia di `/admin/login`. Buat `AUTH_SECRET` dengan `openssl rand 
 
 File logo sumber harus tersedia sebagai `brand/logo.png` dan `brand/icon.png`. Salin ke `public/brand/` tanpa mengubahnya.
 
-## Admin proyek dan teknologi
+## Admin konten
 
-Panel `/admin/projects` mengelola proyek, studi kasus Indonesia/English, status publikasi, teknologi terkait, thumbnail, dan gambar galeri. Daftar teknologi dikelola di `/admin/technologies`. Gambar JPG, PNG, dan WebP dibatasi maksimal 2 MB dan disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Pastikan direktori tersebut persisten dan ikut dicadangkan saat deployment.
+Panel admin mengelola `/admin/projects`, `/admin/technologies`, `/admin/services`, `/admin/team`, `/admin/testimonials`, `/admin/faqs`, dan `/admin/company-profile`. Konten bilingual memakai pilihan bahasa Indonesia/English; Company Profile hanya mewajibkan nama, sementara field lain dapat dikosongkan. Gambar JPG, PNG, dan WebP dibatasi maksimal 2 MB dan disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Pastikan direktori tersebut persisten dan ikut dicadangkan saat deployment.
 
 ## Pemeriksaan
 

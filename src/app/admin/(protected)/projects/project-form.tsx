@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import { useActionState } from "react";
-import { z } from "zod";
 import {
   saveProjectAction,
   type ProjectActionState,
 } from "@/actions/projects";
-import { MAX_IMAGE_UPLOAD_BYTES } from "@/lib/upload-constants";
+import { ImageUploadInput } from "@/components/admin/form-controls";
 
 type GalleryImage = {
   imageUrl: string;
@@ -51,96 +50,6 @@ type ProjectFormProps = {
 };
 
 const initialState: ProjectActionState = {};
-const uploadedUrlSchema = z.string().regex(/^\/api\/uploads\/[a-f0-9]{32}\.(?:jpg|png|webp)$/);
-const errorResponseSchema = z.object({ error: z.string() });
-
-function ImageUploadInput({
-  label,
-  onUploaded,
-}: {
-  label: string;
-  onUploaded: (url: string) => void;
-}) {
-  const [isPending, setIsPending] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  async function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    setErrorMessage("");
-    if (file.size > MAX_IMAGE_UPLOAD_BYTES) {
-      setErrorMessage("Ukuran gambar maksimal 2 MB.");
-      input.value = "";
-      return;
-    }
-
-    setIsPending(true);
-    try {
-      const body = new FormData();
-      body.append("file", file);
-
-      const response = await fetch("/api/uploads", { method: "POST", body });
-      const payload: unknown = await response.json();
-
-      if (!response.ok) {
-        const errorPayload = errorResponseSchema.safeParse(payload);
-        setErrorMessage(
-          errorPayload.success ? errorPayload.data.error : "Upload gambar gagal.",
-        );
-        return;
-      }
-
-      const result = z.object({ url: uploadedUrlSchema }).safeParse(payload);
-      if (!result.success) {
-        setErrorMessage("Server mengembalikan alamat gambar yang tidak valid.");
-        return;
-      }
-
-      onUploaded(result.data.url);
-    } catch (error) {
-      if (error instanceof TypeError) {
-        setErrorMessage("Tidak dapat menghubungi server untuk mengunggah gambar.");
-      } else if (error instanceof SyntaxError) {
-        setErrorMessage("Respons upload gambar tidak valid.");
-      } else {
-        throw error;
-      }
-    } finally {
-      setIsPending(false);
-      input.value = "";
-    }
-  }
-
-  return (
-    <div className="space-y-1">
-      <label className="block text-sm font-medium text-slate-700">
-        {label} (JPG, PNG, WebP; maks. 2 MB)
-        <input
-          accept="image/jpeg,image/png,image/webp"
-          className="mt-1 block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium"
-          disabled={isPending}
-          onChange={handleChange}
-          type="file"
-        />
-      </label>
-      {isPending ? (
-        <p aria-live="polite" className="text-sm text-slate-600" role="status">
-          Mengunggah gambar...
-        </p>
-      ) : null}
-      {errorMessage ? (
-        <p aria-live="polite" className="text-sm text-red-700" role="alert">
-          {errorMessage}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 function TextField({
   id,
