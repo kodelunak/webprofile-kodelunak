@@ -42,6 +42,22 @@ Login admin tersedia di `/admin/login`. Buat `AUTH_SECRET` dengan `openssl rand 
 
 File logo sumber harus tersedia sebagai `brand/logo.png` dan `brand/icon.png`. Salin ke `public/brand/` tanpa mengubahnya.
 
+## Deploy dengan Docker Compose
+
+Compose produksi di `compose.production.yml` menjalankan aplikasi dan MariaDB, menerapkan migrasi, lalu menjalankan seed admin yang aman diulang sebelum aplikasi dimulai. Database tidak dipublikasikan ke host; data database dan upload disimpan dalam named volume terpisah dari lingkungan development.
+
+1. Salin `.env.production.example` menjadi `.env.production`. Isi `DB_ROOT_PASSWORD`, `DB_APP_PASSWORD`, `AUTH_SECRET`, `AUTH_URL`, `SITE_URL`, dan `ADMIN1_*`. Gunakan origin HTTPS publik yang sama untuk `AUTH_URL` dan `SITE_URL`. Buat password database berupa hex agar aman dipakai di `DATABASE_URL`, misalnya dengan `openssl rand -hex 32`; gunakan hasil berbeda untuk root dan user aplikasi. Buat `AUTH_SECRET` dengan `openssl rand -base64 33`. Seed tidak menimpa akun/profil yang sudah ada.
+2. Batasi akses ke file environment dan jalankan build/deploy:
+
+   ```sh
+   chmod 600 .env.production
+   docker compose --env-file .env.production -f compose.production.yml up -d --build
+   ```
+
+   Untuk memeriksa status dan log, gunakan `docker compose --env-file .env.production -f compose.production.yml ps` dan `docker compose --env-file .env.production -f compose.production.yml logs -f app`.
+
+Aplikasi berjalan pada `127.0.0.1:${APP_PORT}` (default `3000`); arahkan reverse proxy host seperti Apache atau Nginx ke port tersebut dan atur TLS di proxy. Atur `APP_PORT` bila port default sudah digunakan. Jangan publikasikan port MariaDB. Volume `kodelunak-production_db_data` dan `kodelunak-production_uploads_data` berisi data persisten; backup keduanya sebelum pemindahan atau pemulihan.
+
 ## Admin konten
 
 Panel admin mengelola `/admin/projects`, `/admin/technologies`, `/admin/services`, `/admin/team`, `/admin/testimonials`, `/admin/faqs`, dan `/admin/company-profile`. Konten bilingual memakai pilihan bahasa Indonesia/English; Company Profile hanya mewajibkan nama, sementara field lain dapat dikosongkan. Gambar JPG, PNG, dan WebP dibatasi maksimal 2 MB dan disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Pastikan direktori tersebut persisten dan ikut dicadangkan saat deployment.

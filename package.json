@@ -15,6 +15,7 @@
     "test:uploads": "node --experimental-strip-types --test src/lib/image-validation.test.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed"
   },
   "dependencies": {

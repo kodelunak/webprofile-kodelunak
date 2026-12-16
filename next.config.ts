@@ -4,6 +4,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["kodelunak.test"],
   cacheComponents: true,
+  output: "standalone",
   partialPrefetching: true,
   turbopack: {
     rules: {

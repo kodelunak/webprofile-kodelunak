@@ -1,0 +1,64 @@
+name: kodelunak-production
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: kodelunak
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env.production}
+      MARIADB_USER: kodelunak
+      MARIADB_PASSWORD: ${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env.production}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  migrate:
+    build:
+      context: .
+      target: migrator
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "mysql://kodelunak:${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env.production}@db:3306/kodelunak"
+      ADMIN1_NAME: ${ADMIN1_NAME:?Set ADMIN1_NAME in .env.production}
+      ADMIN1_EMAIL: ${ADMIN1_EMAIL:?Set ADMIN1_EMAIL in .env.production}
+      ADMIN1_PASSWORD: ${ADMIN1_PASSWORD:?Set ADMIN1_PASSWORD in .env.production}
+      ADMIN2_NAME: ${ADMIN2_NAME:-}
+      ADMIN2_EMAIL: ${ADMIN2_EMAIL:-}
+      ADMIN2_PASSWORD: ${ADMIN2_PASSWORD:-}
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        SITE_URL: ${SITE_URL:?Set SITE_URL in .env.production}
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: "mysql://kodelunak:${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env.production}@db:3306/kodelunak"
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env.production}
+      AUTH_URL: ${AUTH_URL:?Set AUTH_URL in .env.production}
+      SITE_URL: ${SITE_URL:?Set SITE_URL in .env.production}
+      UPLOAD_DIR: /app/uploads
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  db_data:
+  uploads_data:
